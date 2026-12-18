@@ -1,0 +1,15 @@
+
+# Python virtual environment
+venv/
+__pycache__/
+*.py[cod]
+
+# SQLite database and private application records
+instance/
+*.db
+
+# Environment variables and secrets
+.env
+
+# Editor settings
+.vscode/

@@ -1,0 +1,255 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+    {% if job %}Edit Application{% else %}Add Application{% endif %}
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-8 col-md-10">
+
+        <div class="card shadow-sm border-0">
+
+            <!-- FORM HEADER -->
+            <div class="card-header bg-primary text-white py-3">
+
+                <h4 class="mb-0">
+
+                    {% if job %}
+                        Edit Job Application
+                    {% else %}
+                        Add New Job Application
+                    {% endif %}
+
+                </h4>
+
+            </div>
+
+
+            <div class="card-body p-4">
+
+                <form method="POST">
+
+                    <!-- COMPANY NAME -->
+                    <div class="mb-3">
+
+                        <label class="form-label fw-semibold">
+                            Company Name *
+                        </label>
+
+                        <input
+                            type="text"
+                            name="company"
+                            class="form-control"
+                            placeholder="Enter company name"
+                            value="{{ job['company'] if job else '' }}"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- JOB ROLE -->
+                    <div class="mb-3">
+
+                        <label class="form-label fw-semibold">
+                            Job Role *
+                        </label>
+
+                        <input
+                            type="text"
+                            name="role"
+                            class="form-control"
+                            placeholder="Enter job role"
+                            value="{{ job['role'] if job else '' }}"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- LOCATION AND SALARY -->
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label fw-semibold">
+                                Location
+                            </label>
+
+                            <input
+                                type="text"
+                                name="location"
+                                class="form-control"
+                                placeholder="e.g. Hyderabad"
+                                value="{{ job['location'] if job else '' }}"
+                            >
+
+                        </div>
+
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label fw-semibold">
+                                Expected Salary
+                            </label>
+
+                            <input
+                                type="text"
+                                name="salary"
+                                class="form-control"
+                                placeholder="e.g. 5 LPA"
+                                value="{{ job['salary'] if job else '' }}"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- APPLICATION DATES -->
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label fw-semibold">
+                                Applied Date
+                            </label>
+
+                            <input
+                                type="date"
+                                name="applied_date"
+                                class="form-control"
+                                value="{{ job['applied_date'] if job and job['applied_date'] else '' }}"
+                            >
+
+                        </div>
+
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label fw-semibold">
+                                Interview Date
+                            </label>
+
+                            <input
+                                type="date"
+                                name="interview_date"
+                                class="form-control"
+                                value="{{ job['interview_date'] if job and job['interview_date'] else '' }}"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- APPLICATION STATUS -->
+                    <div class="mb-3">
+
+                        <label class="form-label fw-semibold">
+                            Application Status
+                        </label>
+
+                        <select name="status" class="form-select">
+
+                            <option value="Applied"
+                                {% if not job or job['status'] == 'Applied' %}selected{% endif %}>
+                                Applied
+                            </option>
+
+                            <option value="Interview"
+                                {% if job and job['status'] == 'Interview' %}selected{% endif %}>
+                                Interview
+                            </option>
+
+                            <option value="Selected"
+                                {% if job and job['status'] == 'Selected' %}selected{% endif %}>
+                                Selected
+                            </option>
+
+                            <option value="Rejected"
+                                {% if job and job['status'] == 'Rejected' %}selected{% endif %}>
+                                Rejected
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- JOB LINK -->
+                    <div class="mb-3">
+
+                        <label class="form-label fw-semibold">
+                            Job Application Link
+                        </label>
+
+                        <input
+                            type="url"
+                            name="job_link"
+                            class="form-control"
+                            placeholder="https://example.com/job"
+                            value="{{ job['job_link'] if job else '' }}"
+                        >
+
+                    </div>
+
+
+                    <!-- NOTES -->
+                    <div class="mb-4">
+
+                        <label class="form-label fw-semibold">
+                            Additional Notes
+                        </label>
+
+                        <textarea
+                            name="notes"
+                            class="form-control"
+                            rows="4"
+                            placeholder="Enter additional information..."
+                        >{{ job['notes'] if job else '' }}</textarea>
+
+                    </div>
+
+
+                    <!-- FORM BUTTONS -->
+                    <div class="d-flex gap-2">
+
+                        {% if job %}
+
+                            <button type="submit"
+                                    class="btn btn-success">
+                                Update Application
+                            </button>
+
+                        {% else %}
+
+                            <button type="submit"
+                                    class="btn btn-primary">
+                                Save Application
+                            </button>
+
+                        {% endif %}
+
+                        <a href="{{ url_for('index') }}"
+                           class="btn btn-outline-secondary">
+                            Cancel
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

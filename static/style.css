@@ -1,0 +1,65 @@
+
+/* GENERAL PAGE DESIGN */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f7fb;
+}
+
+/* DASHBOARD CARDS */
+
+.stat-card {
+    border-radius: 12px;
+    transition: transform 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+}
+
+/* APPLICATION TABLE */
+
+.table th {
+    white-space: nowrap;
+    font-size: 14px;
+}
+
+.table td {
+    font-size: 14px;
+}
+
+/* BUTTONS */
+
+.btn {
+    border-radius: 6px;
+}
+
+/* FOOTER */
+
+footer {
+    font-size: 14px;
+}
+
+
+/* ADD AND EDIT FORM */
+
+.form-control,
+.form-select {
+    border-radius: 7px;
+    padding: 10px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.15rem rgba(13, 110, 253, 0.15);
+}
+
+.card {
+    border-radius: 12px;
+}
+
+.card-header {
+    border-radius: 12px 12px 0 0 !important;
+}
+
